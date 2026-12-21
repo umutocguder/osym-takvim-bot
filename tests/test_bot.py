@@ -100,6 +100,14 @@ class EventTests(unittest.TestCase):
         self.assertEqual(event.key, moved.key)
         self.assertNotEqual(event.marker, moved.marker)
 
+    def test_parse_year_handles_comma_separated_years(self):
+        from osym_bot.scraper import parse_year
+
+        self.assertEqual(parse_year("2026"), 2026)
+        self.assertEqual(parse_year("2026,2027"), 2027)
+        self.assertEqual(parse_year("2025, 2026"), 2026)
+        self.assertEqual(parse_year(""), 0)
+
 
 if __name__ == "__main__":
     unittest.main()

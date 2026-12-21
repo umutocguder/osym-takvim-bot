@@ -81,6 +81,12 @@ def parse_moments(text: str) -> List[Moment]:
     return moments
 
 
+def parse_year(raw: str) -> int:
+    """Parse single or comma-separated OSYM year attributes (e.g. '2026,2027')."""
+    years = [int(y) for y in re.findall(r"\d{4}", raw or "")]
+    return max(years) if years else 0
+
+
 def parse_calendar(page: str) -> List[ExamRow]:
     rows = []
     for raw in ROW_RE.findall(page):
@@ -92,7 +98,7 @@ def parse_calendar(page: str) -> List[ExamRow]:
         rows.append(
             ExamRow(
                 code=attrs.get("sinavad", ""),
-                year=int(attrs.get("yil", "0") or 0),
+                year=parse_year(attrs.get("yil", "")),
                 list_type=attrs.get("liste-tur", ""),
                 long_name=_div_text(name_cell, "st-takvim-list-uzun"),
                 session_name=_div_text(name_cell, "st-takvim-list-sinav-adi"),
