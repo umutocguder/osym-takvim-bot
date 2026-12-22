@@ -107,5 +107,15 @@ def main(argv=None) -> int:
     return 0
 
 
+def run(argv=None) -> int:
+    try:
+        return main(argv)
+    except Exception as error:
+        log.exception("Unexpected failure")
+        notify("Bot crashed: %s: %s" % (type(error).__name__, error))
+        telemetry_logger.error("Unexpected failure", {"error": repr(error)})
+        return 1
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(run())

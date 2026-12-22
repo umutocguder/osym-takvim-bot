@@ -6,7 +6,9 @@ import json
 import unittest
 from datetime import date, datetime
 from pathlib import Path
+from unittest import mock
 
+from osym_bot import __main__ as bot
 from osym_bot.events import ExamFilter, build_events, select_rows, upcoming
 from osym_bot.scraper import ScrapeError, parse_calendar, parse_moments
 
@@ -107,6 +109,17 @@ class EventTests(unittest.TestCase):
         self.assertEqual(parse_year("2026,2027"), 2027)
         self.assertEqual(parse_year("2025, 2026"), 2026)
         self.assertEqual(parse_year(""), 0)
+
+
+class CrashNotificationTests(unittest.TestCase):
+    def test_unexpected_error_notifies_and_fails(self):
+        with mock.patch.object(bot, "plan_events", side_effect=ValueError("bad year")), \
+                mock.patch.object(bot, "telemetry_logger"), \
+                mock.patch.object(bot, "notify") as notify, \
+                self.assertLogs("osym_bot", level="ERROR"):
+            code = bot.run(["--html", str(FIXTURE), "--dry-run"])
+        self.assertEqual(code, 1)
+        notify.assert_called_once_with("Bot crashed: ValueError: bad year")
 
 
 if __name__ == "__main__":
