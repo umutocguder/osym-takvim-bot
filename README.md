@@ -1,12 +1,6 @@
 <!-- Created by 11Hopem -->
 # 🗓️ OSYM Calendar Sync Bot
 
-[![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/)
-[![Platform](https://img.shields.io/badge/platform-macOS-lightgrey.svg)](https://apple.com)
-[![Zero Dependency](https://img.shields.io/badge/dependencies-zero%20external-brightgreen.svg)](#architecture)
-[![License](https://img.shields.io/badge/license-Proprietary-blue.svg)](https://11hopem.com)
-[![Created by 11Hopem](https://img.shields.io/badge/created%20by-11Hopem-orange.svg)](https://11hopem.com)
-
 An autonomous, zero-dependency background automation bot for macOS that scrapes the official Turkish Student Selection and Placement Center (ÖSYM) examination schedule and automatically synchronizes exam dates, application windows, and late submission deadlines directly into Apple Calendar and synced Google Calendars.
 
 ---
@@ -18,35 +12,6 @@ An autonomous, zero-dependency background automation bot for macOS that scrapes 
 - **Bi-Directional Calendar Sync**: Creates native macOS Calendar events with alarms, reminders, and automatic cloud propagation to connected Google or iCloud accounts.
 - **Idempotent Updates**: Maintains a local state ledger to avoid duplicate calendar events and updates changed dates seamlessly.
 - **macOS `launchd` Daemon**: Includes a pre-configured `launchd` plist to run periodically (e.g. every Monday at 10:00 AM) without user intervention.
-
----
-
-## 🏗️ Architecture
-
-```
-┌─────────────────────────────────┐
-│     osym.gov.tr Portal          │
-│   Official HTML Exam Tables     │
-└────────────────┬────────────────┘
-                 │ HTTP GET (Standard Library)
-                 ▼
-┌─────────────────────────────────┐
-│     OSYM Parser & Scraper       │
-│  Extract dates, deadlines, keys │
-└────────────────┬────────────────┘
-                 │
-                 ▼
-┌─────────────────────────────────┐
-│     Sync & Diff Engine          │
-│  State Ledger / SHA-256 Ledger  │
-└────────────────┬────────────────┘
-                 │ AppleScript (osascript)
-                 ▼
-┌─────────────────────────────────┐
-│     macOS Calendar (Events)     │
-│   Synced to Google / iCloud     │
-└─────────────────────────────────┘
-```
 
 ---
 
